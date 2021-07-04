@@ -2,22 +2,13 @@
 
 ## General Characteristics
 
-## External Interfaces
+Zwave Class:  This library implements notifications for notification class version 8
 
-The following method are exposedto be
-`````
-void	notificationTools_refresh(ep = null )
-`````
-## methods your driver should define
-In order to notificationTools_refresh, your driver **may, but is not required to,** define the following methods:
-`````
-Map<Integer,List> getStoredNotificationList(ep = null )
-`````
-The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. 
+This library is intend handle all notifications that may be supported by Hubitat. In a few cases, custom attributes are used for support.
 
-## Endpoint Handling
+## Notifications Events that are Handled by this Library
 
-## Notifications Supported
+
 This library supports the following Z-Wave Notification Types and Subtypes (see Zwave Document SDS13713)
 
 <table>
@@ -155,6 +146,23 @@ This library supports the following Z-Wave Notification Types and Subtypes (see 
   </tr>
 </tbody>
 </table>
+
+
+## External Interfaces
+
+The following method are exposed to be
+`````
+void	notificationTools_refresh(ep = null )
+`````
+## methods your driver should define
+In order to notificationTools_refresh, your driver **may, but is not required to,** define the following methods:
+`````
+Map<Integer,List> getStoredNotificationList(ep = null )
+`````
+The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. 
+
+## Endpoint Handling
+
 
 
 ## Code Notes / Please Contribute . . .
