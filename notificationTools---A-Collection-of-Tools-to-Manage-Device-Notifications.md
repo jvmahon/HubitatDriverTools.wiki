@@ -115,6 +115,13 @@ This library supports the following Z-Wave Notification Types and Subtypes (see 
     <td></td>
   </tr>
   <tr>
+    <td>0x09</td>
+    <td>System</td>
+    <td>5</td>
+    <td>attribute "heartbeat"</td>
+    <td>Custom attribute. Value is the last heartbeat time.</td>
+  </tr>
+  <tr>
     <td rowspan="2">0x12</td>
     <td rowspan="2">Gas Alarm</td>
     <td>1, 2, 5</td>
