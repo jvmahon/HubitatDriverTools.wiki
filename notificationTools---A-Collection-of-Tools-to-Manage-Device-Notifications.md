@@ -20,20 +20,141 @@ The getStoredNotificationList function returns a Map which identifies the notifi
 ## Notifications Supported
 This library supports the following Z-Wave Notification Types and Subtypes (see Zwave Document SDS13713)
 
-| Event# | Name | Event Values | Capability or Attribute| Notes |
-| ----- | ---- | ------------ | ----------------------- | ----- |
-0x01 | Smoke Alarm | 1, 2 <br> 4, 5, 7, 8 | Capability "SmokeDetector" <br> Capability "Consumable"|  |
-0x02 | CO Alarm  | 1, 2 <br> 4, 5, 7 | Capability "CarbonMonoxideDetector" <br> Capability "Consumable"|  |
-0x03 | CO2 Alarm   | 1, 2 <br> 4, 5, 7 | attribute "carbonDioxideDetected" <br> Capability "Consumable"| Add custom "carbonDioxideDetected" attribute to your driver definition section |
-0x04 | Heat Alarm    | 1, 2, 3, 4, 5, 6, 8, 12, 13 <br> 8, 10, 11 | attribute "heatAlarm" <br> Capability "Consumable"| Add custom "heatAlarm" attribute to your driver definition section <br> "heatAlarm" can have the enumerated values["normal", "overheat", "underheat", "rapidRise", "rapidFall"] |
-0x05 | Water Alarm | 1, 2 <br> 5 | Capability "WaterSensor" <br> Capability "FilterStatus"| |
-0x06 | Access Control | 1, 2 <br> 3, 4, 9 <br> 5, 6 <br> 7, 8 | Capability "ContactSensor" <br> Capability "TamperAlert" <br> Capability "ShockSensor" <br> Capability "MotionSensor" | * Note that the ShockSensor capability has been used for glass breakage detectors
-0x07 | Home Security
-0x12 | Gas Alarm
-0x14 | Siren
-0x15 | Water Valve
-0x18 | Gas Detector
-0x22 | Presence
+<table>
+<thead>
+  <tr>
+    <th>Event</th>
+    <th>Name</th>
+    <th>Event Values</th>
+    <th>Capability or Attribute</th>
+    <th>Notes</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td rowspan="2">0x01</td>
+    <td rowspan="2">Smoke Alarm</td>
+    <td>1, 2</td>
+    <td>Capability "SmokeDetector"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4, 5, 7, 8</td>
+    <td>Capability "Consumable"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">0x02</td>
+    <td rowspan="2">CO Alarm</td>
+    <td>1, 2</td>
+    <td>Capability "CarbonMonoxideDetector"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4, 5, 7</td>
+    <td>Capability "Consumable"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">0x03</td>
+    <td rowspan="2">CO2 Alarm</td>
+    <td>1, 2</td>
+    <td>attribute "carbonDioxideDetected"</td>
+    <td>This is a custom attribute with values "" or ""</td>
+  </tr>
+  <tr>
+    <td>4, 5, 7</td>
+    <td>Capability "Consumable"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">0x04</td>
+    <td rowspan="2">Heat Alarm</td>
+    <td>1, 2, 3, 4, 5, 6, 8, 12, 13</td>
+    <td>attribute "heatAlarm"</td>
+    <td>add custom attribute "heatAlarm" to your driver definition section.<br>Values are:&nbsp;&nbsp;ENUM: [ "normal", "overheat", "underheat", "rapidRise", "rapidFall" ]</td>
+  </tr>
+  <tr>
+    <td>8, 10, 11</td>
+    <td>Capability "Consumable"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">0x05</td>
+    <td rowspan="2">Water Alarm</td>
+    <td>1, 2</td>
+    <td>Capability "WaterSensor"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Capability "FilterStatus"</td>
+    <td>Not sure if any real devices use this, but the<br>zwave spec seemed to match up, so its included!</td>
+  </tr>
+  <tr>
+    <td>0x06</td>
+    <td>Access Control</td>
+    <td>1, 2, 3, 4, 5, 6, 11, 254</td>
+    <td>Capability "Lock"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="4">0x07</td>
+    <td rowspan="4">Home Security</td>
+    <td>1, 2</td>
+    <td>Capability "ContactSensor"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3, 4, 9</td>
+    <td>Capability "TamperAlert"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>5, 6</td>
+    <td>Capability "ShockSensor"</td>
+    <td>This is for Glass Breakage detectors</td>
+  </tr>
+  <tr>
+    <td>7, 8</td>
+    <td>Capability "Motion"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">0x12</td>
+    <td rowspan="2">Gas Alarm</td>
+    <td>1, 2, 5</td>
+    <td>Capability "GasDetector"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Capability "Consumable"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>0x0E</td>
+    <td>Siren</td>
+    <td>1</td>
+    <td>Capability "Alarm"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>0x0F</td>
+    <td>Water Valve</td>
+    <td>1</td>
+    <td>Capability "Valve"</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>0x16</td>
+    <td>Home Monitoring</td>
+    <td>1, 2</td>
+    <td>Capability "PresenceSensor"</td>
+    <td></td>
+  </tr>
+</tbody>
+</table>
 
 
 ## Code Notes / Please Contribute . . .
@@ -42,4 +163,3 @@ This library supports the following Z-Wave Notification Types and Subtypes (see 
 ## Status / Next Steps
 
 ## Version History
-
