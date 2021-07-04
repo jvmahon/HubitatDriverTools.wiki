@@ -155,6 +155,12 @@ This library supports the following Z-Wave Notification Types and Subtypes (see 
 ### 2.1 Dependencies
 This library is dependent on globalDataTools.groovy
 
+Your code should include the lines:
+`````
+#include zwaveTools.globalDataTools
+#include zwaveTools.gnotificationTools
+`````
+
 ### 2.1 External Interfaces
 
 The following method for use in your driver
@@ -163,16 +169,19 @@ void	notificationTools_refresh(ep = null )
 `````
 This method causes an **immediate **refresh of the notification state of your device by sending notificationGet messages to your device. If your device is "sleepy", then you should add this to your "wake" routine or implement code.
 
-The first time this command is called, it will send a notificationSupportedGet() command to your device. The device then responds with all of the notifications that it supports. These notifications are stored and then used to perform the refresh.
+## 2.2 Additional Implementation Notes
 
+In order to make the "refresh" function device-independent, it makes no assumptions about the notification supported by your device. In order to do that, the first time the refresh command is called, it will send a notificationSupportedGet() command to your device. The device will then responds with all of the notifications that it supports. These notifications are stored (using globalDataTools) and then used to perform the refresh.  Note that, to speed operation, the "notificationSupportedGet" needs to be called by only one device of a particular type -- once it gets stored using globalDataTools, the result will be "seen" by any similar device (based on a match of the manufacturer, device type, device ID).
 
-
-## 2.2 methods your driver should define
-In order to notificationTools_refresh, your driver **may, but is not required to,** define the following methods:
+You can speed (and refine) the Notification refresh by defining the following method:
 `````
 Map<Integer,List> getStoredNotificationList(ep = null )
 `````
-The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. 
+The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. The Map must be of the format
+`````
+Map<Integer, List> = [ 7:[3, 8], 8:[1, 5], 9:[4, 5]]]
+`````
+The Map keys are the Z-Wave Event type (column B of SDS 13713). The List for each key are then the event values that are supported (Column G of SDS13713)
 
 ## 3. Code Operation Notes
 
