@@ -1,15 +1,18 @@
 # Welcome to the notificationTools wiki.
 
-## General Characteristics
+## 1. General Characteristics
 
-Zwave Class:  This library implements notifications for notification class version 8
+Zwave Class:  This library implements notifications for notification class version 8 as identified in Z-Wave standard SDS13713.
 
 This library is intend handle all notifications that may be supported by Hubitat. In a few cases, custom attributes are used for support.
 
-### Notifications Events that are Handled by this Library
+### 1.1 Notifications Events that are Handled by this Library
 
 
 This library supports the following Z-Wave Notification Types and Subtypes (see Zwave Document SDS13713)
+
+* "Event" corresponds to column B of standard SDS13713
+* "Event Values" corresponds to column G of standard SDS13713
 
 <table>
 <thead>
@@ -147,31 +150,41 @@ This library supports the following Z-Wave Notification Types and Subtypes (see 
 </tbody>
 </table>
 
+## 2. Implementing In Your Driver
 
-## External Interfaces
+### 2.1 Dependencies
+This library is dependent on globalDataTools.groovy
 
-The following method are exposed to be
+### 2.1 External Interfaces
+
+The following method for use in your driver
 `````
 void	notificationTools_refresh(ep = null )
 `````
-## methods your driver should define
+This method causes an **immediate **refresh of the notification state of your device by sending notificationGet messages to your device. If your device is "sleepy", then you should add this to your "wake" routine or implement code.
+
+The first time this command is called, it will send a notificationSupportedGet() command to your device. The device then responds with all of the notifications that it supports. These notifications are stored and then used to perform the refresh.
+
+
+
+## 2.2 methods your driver should define
 In order to notificationTools_refresh, your driver **may, but is not required to,** define the following methods:
 `````
 Map<Integer,List> getStoredNotificationList(ep = null )
 `````
 The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. 
 
-## Code Operation
+## 3. Code Operation Notes
 
-### Endpoint Handling
+### 3.1 Endpoint Handling
 
 This code handles endpoints / child devices in the following manner:
 
 When a notification event occurs, the code will retrieve all child devices associated with an endpoint. Notifications are then dispatched to each child device by a "hasAttribute" test to check if the child device supports the event attribute. If it does, a sendEvent with the notifiction is dispatched to the child.
 
-### Miscellaneous coding notes:
+### 3.2 Miscellaneous coding notes:
 
-#### sendEvent special fields.  
+#### 3.2.1 sendEvent special fields.  
 When a sendEvent message is sent by the driver, it will include the added field "deviceType" and "zwaveOriginalMessage".
 
 * deviceType will always be set to "ZWV" indicating the original device was a Zwave device.
@@ -183,9 +196,6 @@ When a sendEvent message is sent by the driver, it will include the added field 
 
 These fields are not used by Hubitat, but I've added them in case any application listening on the eventStream wants to know the "full" message in order to do any custom parsing / processing.
 
-## Code Notes / Please Contribute . . .
+## 6. Status / Next Steps
 
-
-## Status / Next Steps
-
-## Version History
+## 7. Version History
