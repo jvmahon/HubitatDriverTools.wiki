@@ -6,7 +6,7 @@ Zwave Class:  This library implements notifications for notification class versi
 
 This library is intend handle all notifications that may be supported by Hubitat. In a few cases, custom attributes are used for support.
 
-## Notifications Events that are Handled by this Library
+### Notifications Events that are Handled by this Library
 
 
 This library supports the following Z-Wave Notification Types and Subtypes (see Zwave Document SDS13713)
@@ -161,9 +161,27 @@ Map<Integer,List> getStoredNotificationList(ep = null )
 `````
 The getStoredNotificationList function returns a Map which identifies the notifications supported by your end-device. 
 
-## Endpoint Handling
+## Code Operation
 
+### Endpoint Handling
 
+This code handles endpoints / child devices in the following manner:
+
+When a notification event occurs, the code will retrieve all child devices associated with an endpoint. Notifications are then dispatched to each child device by a "hasAttribute" test to check if the child device supports the event attribute. If it does, a sendEvent with the notifiction is dispatched to the child.
+
+### Miscellaneous coding notes:
+
+#### sendEvent special fields.  
+When a sendEvent message is sent by the driver, it will include the added field "deviceType" and "zwaveOriginalMessage".
+
+* deviceType will always be set to "ZWV" indicating the original device was a Zwave device.
+* zwaveOriginalMessage is the packet content of the original zWave notification message expressed as a hex string.
+
+`````
+[deviceType:"ZWV", zwaveOriginalMessage:cmd.format()]
+`````
+
+These fields are not used by Hubitat, but I've added them in case any application listening on the eventStream wants to know the "full" message in order to do any custom parsing / processing.
 
 ## Code Notes / Please Contribute . . .
 
