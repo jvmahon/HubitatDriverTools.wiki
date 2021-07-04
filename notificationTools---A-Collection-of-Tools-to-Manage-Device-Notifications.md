@@ -181,7 +181,9 @@ The getStoredNotificationList function returns a Map which identifies the notifi
 `````
 Map<Integer, List> = [ 7:[3, 8], 8:[1, 5], 9:[4, 5]]]
 `````
-The Map keys are the Z-Wave Event type (column B of SDS 13713). The List for each key are then the event values that are supported (Column G of SDS13713)
+The Map keys are the Z-Wave Event type (column B of SDS 13713). The List for each key are then the event values that are supported (Column G of SDS13713).
+
+This, for example, the map above is for Home Security (7) with events Tampering, and Motion, Power Management with events power applied and voltage drop, and System events "software failure  and heartbeat"  
 
 ## 3. Code Operation Notes
 
