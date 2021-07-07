@@ -1,10 +1,57 @@
 # Welcome to the notificationTools wiki.
 
-## 1. General Characteristics
+## 1. Summary of Tool Characteristics
+<table>
+<thead>
+  <tr>
+    <th>Description</th>
+    <th>This library implements notifications for notification class version 8 as identified in Z-Wave standard SDS13713.</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Classes Supported</td>
+    <td>Notification V8</td>
+  </tr>
+  <tr>
+    <td>zwaveEvent handling</td>
+    <td>void zwaveEvent(hubitat.zwave.commands.notificationv8.NotificationSupportedReport report, ep = null )<br>void zwaveEvent(hubitat.zwave.commands.notificationv8.EventSupportedReport cmd, ep = null )<br>void zwaveEvent(hubitat.zwave.commands.notificationv8.NotificationReport cmd, ep = null )</td>
+  </tr>
+  <tr>
+    <td>Initialization Function</td>
+    <td>To be added</td>
+  </tr>
+  <tr>
+    <td>Refresh Function</td>
+    <td>void notificationTools_refresh(ep = null )</td>
+  </tr>
+  <tr>
+    <td>Customization</td>
+    <td>Driver operation can be customized using the following user defined functions (explanation to be added)<br>userDefinedNotificationReportFilter(cmd)<br>userDefinedNotificationEventFilter(event)</td>
+  </tr>
+  <tr>
+    <td>Custom Attributes</td>
+    <td>See table, below.</td>
+  </tr>
+  <tr>
+    <td>Notification Events Supported</td>
+    <td>See table, below.</td>
+  </tr>
+  <tr>
+    <td>S2 Support</td>
+    <td>Receipt of S2 encoded messages is handled by dependent library zwaveTools.receivetools</td>
+  </tr>
+  <tr>
+    <td>Dependencies</td>
+    <td>#include zwaveTools.receiveTools<br>#include zwaveTools.globalDataTools<br>#include zwaveTools.endpointTools<br>#include zwaveTools.notificationTools</td>
+  </tr>
+  <tr>
+    <td>Sleep / Wake Support</td>
+    <td>For sleeping nodes, the Refresh and Initialization functions should be called during&nbsp;&nbsp;a wake (additional explanation to be added)</td>
+  </tr>
+</tbody>
+</table>
 
-Zwave Class:  This library implements notifications for notification class version 8 as identified in Z-Wave standard SDS13713.
-
-This library is intend handle all notifications that may be supported by Hubitat. In a few cases, custom attributes are used for support.
 
 ### 1.1 Notifications Events that are Handled by this Library
 
