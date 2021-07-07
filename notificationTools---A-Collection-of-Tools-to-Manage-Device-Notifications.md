@@ -43,7 +43,7 @@
   </tr>
   <tr>
     <td>Dependencies</td>
-    <td>#include zwaveTools.receiveTools<br>#include zwaveTools.globalDataTools<br>#include zwaveTools.endpointTools<br>#include zwaveTools.notificationTools</td>
+    <td>#include zwaveTools.receiveTools<br>#include zwaveTools.globalDataTools<br>#include zwaveTools.endpointTools</td>
   </tr>
   <tr>
     <td>Sleep / Wake Support</td>
@@ -51,7 +51,6 @@
   </tr>
 </tbody>
 </table>
-
 
 ### 1.1 Notifications Events that are Handled by this Library
 
