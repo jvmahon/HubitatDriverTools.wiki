@@ -165,7 +165,7 @@ This library is dependent on globalDataTools.groovy
 Your code should include the lines:
 `````
 #include zwaveTools.globalDataTools
-#include zwaveTools.gnotificationTools
+#include zwaveTools.notificationTools
 `````
 
 ### 2.1 External Interfaces
