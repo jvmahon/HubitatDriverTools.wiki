@@ -1,6 +1,6 @@
 # Welcome to the notificationTools wiki.
 
-## 1. Summary of Tool Characteristics
+## 1. Summary of Library Operation and Functions
 <table>
 <thead>
   <tr>
