@@ -1,4 +1,4 @@
-# Welcome to the notificationTools wiki.
+# Welcome to the sendReceiveTools wiki.
 
 ## 1. Summary of Library Operation and Functions
 <table>
