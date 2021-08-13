@@ -26,7 +26,7 @@ This is a simple library implementing security and S2 support.  The following ta
   </tr>
   <tr>
     <td>Customizations</td>
-    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br>List&lt;String&gt; getUserDefinedSupervisionList()</td>
+    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br>(optional) List&lt;String&gt; getUserDefinedSupervisionList()</td>
   </tr>
   <tr>
     <td>S2 Support</td>
