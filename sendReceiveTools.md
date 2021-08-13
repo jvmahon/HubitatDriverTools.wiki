@@ -26,7 +26,7 @@ This is a simple library implementing security and S2 support.  The following ta
   </tr>
   <tr>
     <td>Customizations</td>
-    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br></td>
+    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br>List&lt;String&gt; getUserDefinedSupervisionList()</td>
   </tr>
   <tr>
     <td>S2 Support</td>
@@ -134,7 +134,10 @@ List<Map> getUserPoorSupervisionSuppportMap()
 `````
 getUserPoorSupervisionSuppportMap() returns a list of maps as in the example, above. If your device is on this list, the code will send usingsupervision for a command (if you are using sendSupervised), but will ignore the return Supervision code and always treat the command as if it had succeeded.
 
-
+`````
+List<String> getUserDefinedSupervisionList() { [ "2501", "2601"]}
+`````
+Returns a List of hex code strings identifying commands that should be supervised. This is added to the "built-in" list in the library. This is in case the library is missing something.
 
 
 ## 3. Code Operation Notes
