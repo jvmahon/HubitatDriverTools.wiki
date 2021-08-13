@@ -29,10 +29,6 @@ This is a simple library implementing security and S2 support.  The following ta
     <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br></td>
   </tr>
   <tr>
-    <td>Notification Events Supported</td>
-    <td>See table, below.</td>
-  </tr>
-  <tr>
     <td>S2 Support</td>
     <td>Yes. On both Send and Receive.</td>
   </tr>
@@ -50,9 +46,28 @@ This is a simple library implementing security and S2 support.  The following ta
 
 ## 2. Implementing In Your Driver
 
-### 2.1 Main functions.
+### 2.1 Primary Sending function.
+`````
+void advancedZwaveSend(hubitat.zwave.Command cmd, ep = null ) 
+`````
+The advancedZwaveSend function is your primary function for sending to Z-Wave devices. This function will automatically determine whether a particular command should or should not be supervised and will then call the appropriate Secondary Sending Function (see section 2.1, below).
 
-This tool set implements two primary functions for sending commands to Z-Wave devices
+The command operates by doing a simple check to see of the command being sent is on a list of commands that are allowed to be supervised or not. The appropriate function is then called.
+
+At present, the list of commands that I supervise are:
+`````
+List<String> superviseThese = [ "2501", // Switch Binary
+				"2601", "2604", "2605", //  Switch MultiLevel 
+				"7601", // Lock V1
+				"3305", // Switch Color Set									
+				]
+`````
+Please post to github "issues" if you think there are others that should be added. Your driver can customize this list by defining the List<String> getUserDefinedSupervisionList() function described below.
+
+## 2.2 Secondary Sending Functions
+
+This tool set implements two secondary functions for sending commands to Z-Wave devices. In general, you should not need to use these functions unless you want to override the automatic selection of advancedZwaveSend (that should be very rare!).
+
 `````
 void sendSupervised(hubitat.zwave.Command cmd, ep = null ) 
 `````
