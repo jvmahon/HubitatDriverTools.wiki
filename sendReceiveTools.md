@@ -1,5 +1,7 @@
 # Welcome to the sendReceiveTools wiki.
 
+sendReceiveTools is a collection of driver functions for sending to and receiving from Zwave devices using S2 and security.
+
 ## 1. Summary of Library Operation and Functions
 This is a simple library implementing security and S2 support.  The following table briefly describes the functional interfaces. A longer explanation follows.
 
