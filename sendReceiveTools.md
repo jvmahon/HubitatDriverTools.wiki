@@ -18,11 +18,14 @@ This is a simple library implementing security and S2 support.  The following ta
     <td>void parse(String description)<br>void zwaveEvent(hubitat.zwave.commands.securityv1.SecurityMessageEncapsulation cmd)<br>void zwaveEvent(hubitat.zwave.commands.multichannelv4.MultiChannelCmdEncap cmd)<br>void zwaveEvent(hubitat.zwave.Command cmd, ep = null ) <br>void zwaveEvent(hubitat.zwave.commands.supervisionv1.SupervisionGet cmd, ep = null ) <br>void zwaveEvent(hubitat.zwave.commands.supervisionv1.SupervisionReport cmd, ep = null )<br></td>
   </tr>
   <tr>
-    <td>User Functions</td>
-    <td>void basicZwaveSend(hubitat.zwave.Command cmd, ep = null ) // A simple Z-wave send <br>void sendUnsupervised(hubitat.zwave.Command cmd, ep = null ) // Same as basicZwaveSend<br>void sendSupervised(hubitat.zwave.Command cmd, ep = null ) // Send a command using S2 supervision if the device supports S2.<br></td>
+    <td rowspan="2">User Functions</td>
+    <td>The Main function to send and receive is:<br>void advancedZwaveSend(hubitat.zwave.Command cmd, ep = null ) </td>
   </tr>
   <tr>
-    <td>Customization</td>
+    <td>Secondary functions<br>void basicZwaveSend(hubitat.zwave.Command cmd, ep = null ) // A simple Z-wave send <br>void sendUnsupervised(hubitat.zwave.Command cmd, ep = null ) // Same as basicZwaveSend<br>void sendSupervised(hubitat.zwave.Command cmd, ep = null ) // Send a command using S2 supervision if the device supports S2.<br></td>
+  </tr>
+  <tr>
+    <td>Customizations</td>
     <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br></td>
   </tr>
   <tr>
