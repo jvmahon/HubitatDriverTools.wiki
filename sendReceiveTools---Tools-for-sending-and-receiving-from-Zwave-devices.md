@@ -1,41 +1,8 @@
 # Welcome to the sendReceiveTools wiki.
 
 ## 1. Summary of Library Operation and Functions
+This is a simple library implementing security and S2 support.  The following table briefly describes the functional interfaces. A longer explanation follows.
 
-
-### 1.1 Notifications Events that are Handled by this Library
-
-
-
-## 2. Implementing In Your Driver
-
-### 2.1 Dependencies
-none
-
-### 2.1 External Interfaces
-
-The following method for use in your driver
-`````
-void basicZwaveSend(hubitat.zwave.Command cmd, ep = null ) { 
-
-void sendSupervised(hubitat.zwave.Command cmd, ep = null ) 
-
-void sendUnsupervised(hubitat.zwave.Command cmd, ep = null ) { 
-
-
-`````
-
-
-## 2.2 Customizing Operation
-
-Integer getS2MaxRetries() { return 3}
-
-Integer getS2RetryPeriod() { return 1500 }
-
-Map getUserPoorSupervisionSuppportMap()
-
-
-Map getUserSupervisionBrokenMap()
 <table>
 <thead>
   <tr>
@@ -54,7 +21,7 @@ Map getUserSupervisionBrokenMap()
   </tr>
   <tr>
     <td>Customization</td>
-    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) Map getUserPoorSupervisionSuppportMap()<br><br>(optional) Map getUserSupervisionBrokenMap()<br><br><br></td>
+    <td>The operation of these tools can be customized by defining the following fucntions in your driver code. This is explained below.<br><br>(optional) Map getUserParseMap()<br>(optional) Integer getS2MaxRetries() { return 3} // Max # of S2 retries<br><br>(optional) Integer getS2RetryPeriod() { return 1500 } // Time between S2 retries, in Milliseconds<br>(optional) List&lt;Map&gt; getUserPoorSupervisionSuppportMap()<br><br>(optional) List&lt;Map&gt; getUserSupervisionBrokenMap()<br><br><br></td>
   </tr>
   <tr>
     <td>Notification Events Supported</td>
@@ -75,6 +42,81 @@ Map getUserSupervisionBrokenMap()
 </tbody>
 </table>
 
+
+## 2. Implementing In Your Driver
+
+### 2.1 Main functions.
+
+This tool set implements two primary functions for sending commands to Z-Wave devices
+`````
+void sendSupervised(hubitat.zwave.Command cmd, ep = null ) 
+`````
+sendSupervised() is a simple function for sending Z-Wave commands to a Z-wave device using both S2 security and S2 supervision if they are supported by the device. 
+
+* Use sendSupervised() if you are requesting that a device *do* something. For example, turning a switch on/off or adjusting a dimmer, locking/unlocking a lock.
+* Do NOT use sendSupervised if you are requesting that the device *report* something. So, for example, a "get" should not be supervised.
+* IF you use sendSupervised() for a "reporting" type of function, nothing will happen and you will typically not get an error!
+* The rules for when to use supervision are set out in the Z-wave standards, but they are confusing!
+
+
+
+`````
+void sendUnsupervised(hubitat.zwave.Command cmd, ep = null )
+void basicZwaveSend(hubitat.zwave.Command cmd, ep = null )
+`````
+
+
+The sendUnsupervised(cmd, ep) function is a simple function for sending Z-wave commands to a device without using S2 supervision. It will, however, still use security if supported by the device.
+
+Note that SendUnsupervised and basiZwaveSend are functionally identical.
+
+
+## 2.2 Customizing Operation
+
+### S2 Re-Attempts
+
+`````
+Integer getS2MaxRetries() { return 3}
+Integer getS2RetryPeriod() { return 1500 }
+`````
+
+By default, S2 devices are retried 3 times with attempts spaced at 1500 mSeconds.
+
+You can override this number of tries by defining the getS2MaxRetries function in your code. The library enforces a minimum number of 1 and a maximum of 5 attempts.
+
+Similarly, you can override the spacing between attempts by defining getS2RetryPeriod. This should return the time between retries in milliseconds.  The library enforces a minimum of 500 mSeconds and a maximum of 5000 mSeconds
+
+
+### Some Devices Just Don't Seem To Work, So Ignore them!
+
+I have found that some devices just don't implement S2 correctly. There are two variations of this issue: 1) Its completely messed up; or 2) S2 seems to work, but an incorrect status code gets returned from the device.  You can customize the driver to address these issues by defining getUsersupervisionBrokenMap or getUserPoorsupervisionSupportMap as explained below.
+
+`````
+List<Map> getUserSupervisionBrokenMap() 
+{
+	[
+	[	manufacturer:798,  	deviceType:14,	deviceId: 1  	], // Inovelli LZW36 firmware 1.36 supervision is broken!
+	] 
+}
+`````
+getUserSupervisionBrokenMap() returns a list of maps as in the example, above. If your device is on this list, the code will not attempt supervision for a command (even if you send it with sendSupervised()
+
+
+
+`````
+List<Map> getUserPoorSupervisionSuppportMap()
+{
+	[
+	[	manufacturer:12,  	deviceType:17479,	deviceId: 12340  	], // HomeSeer WD100 S2 is buggy!
+	[	manufacturer:12,  	deviceType:17479,	deviceId: 12342  	], // HomeSeer WD200 is buggy!
+	]
+}
+`````
+getUserPoorSupervisionSuppportMap() returns a list of maps as in the example, above. If your device is on this list, the code will send usingsupervision for a command (if you are using sendSupervised), but will ignore the return Supervision code and always treat the command as if it had succeeded.
+
+
+
+
 ## 3. Code Operation Notes
 
 ### 3.1 Endpoint Handling
@@ -85,5 +127,7 @@ This code handles endpoints.
 ### 3.2 Miscellaneous coding notes:
 
 ## 6. Status / Next Steps
+
+To make using supervision a bit easier, I plan to implement a function advancedZwaveSend() which will automatically choose to supervise or not.
 
 ## 7. Version History
