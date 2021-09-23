@@ -153,4 +153,6 @@ This code handles endpoints.
 
 To make using supervision a bit easier, I plan to implement a function advancedZwaveSend() which will automatically choose to supervise or not.
 
+Update: there's now a function void advancedZwaveSend(hubitat.zwave.Command cmd, Integer ep = null )  which does this. It looks at the cmd.CMD field to determine whether the command should be supervised or not.
+
 ## 7. Version History
